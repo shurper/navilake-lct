@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+*.log
+*.sqlite3
+
+# Environments
+.venv/
+.env
+.env.*
+.envrc
+# Node/Front (if any later)
+node_modules/
+
+# IDE
+.vscode/
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Dist/Build
+build/
+dist/
+.coverage
+htmlcov/
+
+# Docker
+*.pid
+*.sock
+
+# bootstrap
+bootstrap_navilake.sh
+
+# LLM traces
+non-track/llm-traces/
+
+# Configs
+config/llm/*.json
+!config/llm/*.example.json
+
+# Variables
+
+
+var/*
+!var/.gitkeep
+!var/llm-traces/
+var/llm-traces/*
+!var/llm-traces/.gitkeep
+!var/logs/
+var/logs/*
+!var/logs/.gitkeep

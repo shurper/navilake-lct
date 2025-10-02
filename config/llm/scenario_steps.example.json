@@ -1,0 +1,12 @@
+{
+  "initial": {
+    "profile": "sql_optimizer",
+    "message_role": "user",
+    "prompt_template_path": "src/navilake/infrastructure/llm/templates/default_prompt_a.txt"
+  },
+  "followup": {
+    "profile": "sql_checker",
+    "message_role": "user",
+    "prompt_template_path": "src/navilake/infrastructure/llm/templates/default_prompt_b.txt"
+  }
+}

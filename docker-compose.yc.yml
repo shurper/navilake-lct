@@ -1,0 +1,37 @@
+services:
+  api:
+    image: cr.yandex/crpdbpig3i9nlk36lvl5/navilake:latest
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+    command: uvicorn navilake.api.main:app --host 0.0.0.0 --port 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./var/llm-traces:/app/var/llm-traces
+  worker:
+    image: cr.yandex/crpdbpig3i9nlk36lvl5/navilake:latest
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+    command: celery -A navilake.workers.tasks.celery_app worker -l INFO
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./var/llm-traces:/app/var/llm-traces
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--save","","--appendonly","no"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

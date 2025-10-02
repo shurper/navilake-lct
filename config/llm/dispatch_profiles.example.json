@@ -1,0 +1,11 @@
+{
+  "sql_optimizer": {
+    "model": "sql-optimizer-model",
+    "temperature": 0.2,
+    "max_tokens": 8000
+  },
+  "sql_checker": {
+    "model": "sql-checker-model",
+    "temperature": 0.0
+  }
+}

@@ -1,0 +1,1 @@
+Your previous message was cut off due to the response length limit. Please continue outputting the JSON starting from the fragment $LAST_LLM_MESSAGE_END without repeating the text already sent. It’s important for me to get a complete response after simply concatenating all the parts.
