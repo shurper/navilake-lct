@@ -109,8 +109,8 @@ curl -X POST "http://localhost:8080/new" \
 ### Вариант 1: Docker Compose (рекомендуется для демо)
 
 ```bash
-git clone git@github.com:your-org/navilake.git
-cd navilake
+git clone https://github.com/shurper/navilake-lct
+cd navilake-lct
 cp .env_example .env
 make docker-up  # Собирает образы и запускает stack (api, worker, redis)
 ```
